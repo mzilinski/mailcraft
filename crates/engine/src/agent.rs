@@ -542,6 +542,8 @@ const DELETE: &[&str] = &[
 ];
 
 const ACCOUNTS: &[&str] = &[
+    // Names the owner's accounts from the system (never a password).
+    "account.appleMailAccounts",
     "account.add",
     "account.edit",
     "account.remove",

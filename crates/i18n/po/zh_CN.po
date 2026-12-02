@@ -1073,6 +1073,11 @@ msgstr "账户签名"
 msgid "Accounts"
 msgstr "账户"
 
+#. command label
+#: crates/engine/src/cmd/apple_mail_accounts.rs
+msgid "Accounts from Apple Mail"
+msgstr ""
+
 #. ribbon, ribbon location
 #: crates/engine/src/cmd/calendar.rs crates/engine/src/cmd/calendar/meeting.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/compose.rs crates/engine/src/cmd/contacts_move.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/mail.rs crates/engine/src/cmd/people.rs crates/engine/src/cmd/people_merge.rs crates/ui-egui/src/ribbon.rs
 #, fuzzy
@@ -1954,6 +1959,11 @@ msgstr "等待发送到服务器的内容将先被处理：发件箱中的邮件
 #, fuzzy
 msgid "Appearance"
 msgstr "外观"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Apple Mail has no accounts set up."
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
@@ -6438,7 +6448,7 @@ msgid "Fewer than two of these contacts are still here, so there is nothing to m
 msgstr "这些联系人中剩余的不足两人，无需合并。"
 
 #. command label, interface, name, ribbon location
-#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/auto_replies.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/device_limits.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/help.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/senders.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signature.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/tasks_remote.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/signatures.rs
+#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/apple_mail_accounts.rs crates/engine/src/cmd/auto_replies.rs crates/engine/src/cmd/calendar/invitation.rs crates/engine/src/cmd/calendar_extra.rs crates/engine/src/cmd/calendar_opened.rs crates/engine/src/cmd/calendar_settings.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/device_limits.rs crates/engine/src/cmd/encrypting.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/folder.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/help.rs crates/engine/src/cmd/keys.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/senders.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signature.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/tasks_remote.rs crates/engine/src/cmd/zones.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs crates/ui-egui/src/signatures.rs
 #, fuzzy
 msgid "File"
 msgstr "文件"
@@ -8323,7 +8333,7 @@ msgid "Indexing mail: {percent}%"
 msgstr "正在索引邮件：{percent}%"
 
 #. command label, interface, name, ribbon location
-#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/auto_replies.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/device_limits.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/tasks_remote.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs
+#: crates/engine/src/cmd/account.rs crates/engine/src/cmd/apple_mail_accounts.rs crates/engine/src/cmd/auto_replies.rs crates/engine/src/cmd/calendar_subscribed.rs crates/engine/src/cmd/dav_account.rs crates/engine/src/cmd/device_limits.rs crates/engine/src/cmd/file.rs crates/engine/src/cmd/graph_switch.rs crates/engine/src/cmd/offline.rs crates/engine/src/cmd/shared.rs crates/engine/src/cmd/signing.rs crates/engine/src/cmd/tasks_remote.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/lib.rs crates/ui-egui/src/menubar.rs
 #, fuzzy
 msgid "Info"
 msgstr "信息"
@@ -22574,6 +22584,11 @@ msgid "Use a Google app password, not your everyday Google account password."
 msgstr "请使用 Google 应用密码，而不是平时的 Google 账户密码。"
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Use an account from Apple Mail"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs
 #, fuzzy
 msgid "Use an app password"
@@ -24185,6 +24200,11 @@ msgstr "签名图片须为 PNG、JPEG 或 GIF（许多邮件程序无法显示�
 msgid "a task needs a title"
 msgstr "任务必须有标题"
 
+#. what a command says
+#: crates/engine/src/cmd/apple_mail_accounts.rs
+msgid "accounts from Apple Mail can be read on macOS only"
+msgstr ""
+
 #. what a command says, why a command can't run
 #: crates/engine/src/cmd/people.rs
 #, fuzzy
@@ -25234,6 +25254,11 @@ msgstr "没有 ID 为 {p} 的文件夹"
 #, fuzzy
 msgid "no free name for the folder {name}"
 msgstr "文件夹 {name} 没有可用名称"
+
+#. what a command says
+#: crates/engine/src/cmd/apple_mail_accounts.rs
+msgid "no home folder"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/backstage.rs
@@ -27044,6 +27069,21 @@ msgstr "签名已作为文本编辑：发送的是这份文本副本"
 #, fuzzy
 msgid "the subject and the addresses aren't encrypted"
 msgstr "主题和地址不会被加密"
+
+#. what a command says
+#: crates/engine/src/cmd/apple_mail_accounts.rs
+msgid "the system's account list couldn't be read"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/apple_mail_accounts.rs
+msgid "the system's accounts can't be read (MailCraft may need Full Disk Access in System Settings › Privacy & Security)"
+msgstr ""
+
+#. what a command says
+#: crates/engine/src/cmd/apple_mail_accounts.rs
+msgid "the system's accounts can't be read here"
+msgstr ""
 
 #. what a command says
 #: crates/engine/src/cmd/tasks.rs

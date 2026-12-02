@@ -460,6 +460,10 @@ pub struct AccountSetup {
     account_name: String,
     /// Advanced options are shown.
     advanced: bool,
+    /// The mail accounts of the system (Apple Mail's), once the owner asked for them: macOS only.
+    system_accounts: Option<Vec<mailcraft_engine::cmd::apple_mail_accounts::Found>>,
+    /// Why the system's accounts couldn't be read.
+    system_error: String,
     /// Skip detection and ask for the kind of account.
     manual: bool,
     /// The kind was picked from the tiles, which is where Back returns to.
@@ -624,6 +628,8 @@ impl AccountSetup {
             name: String::new(),
             account_name: String::new(),
             advanced: false,
+            system_accounts: None,
+            system_error: String::new(),
             manual: false,
             picked: false,
             app_passwords: false,
@@ -2069,6 +2075,7 @@ impl AccountSetup {
                 self.error.clear();
             }
             error(ui, &self.error);
+            self.system_accounts_section(ui, &t);
             ui.add_space(2.0);
             disclosure(ui, tl!("Advanced options"), &mut self.advanced, &t);
             if self.advanced {
@@ -2083,6 +2090,49 @@ impl AccountSetup {
         strip(ui, self.page, |ui| go = button(ui, tl!("Connect"), true, ready).clicked());
         (ready && (go || pass.submit)).then_some(Action::Go)
     }
+
+    /// Where the system keeps mail accounts (Apple Mail's), they are offered here: one click
+    /// fills in its address. Read only when asked, and only names; nothing is added by it.
+    #[cfg(target_os = "macos")]
+    fn system_accounts_section(&mut self, ui: &mut Ui, t: &Tokens) {
+        use mailcraft_engine::cmd::apple_mail_accounts as apple;
+        ui.add_space(2.0);
+        if self.system_accounts.is_none() && ui.link(tl!("Use an account from Apple Mail")).clicked() {
+            match apple::read_system() {
+                Ok(list) => {
+                    self.system_error.clear();
+                    self.system_accounts = Some(list);
+                }
+                Err(e) => self.system_error = e.to_string(),
+            }
+        }
+        error(ui, &self.system_error);
+        let mut picked = None;
+        if let Some(list) = &self.system_accounts {
+            if list.is_empty() {
+                note(ui, tl!("Apple Mail has no accounts set up."), t.text_dim);
+            }
+            for found in list {
+                let label = shown(&format!("{} ({})", found.name, found.email.as_deref().unwrap_or(&found.username)), 120);
+                match &found.email {
+                    Some(email) => {
+                        if ui.link(label).clicked() {
+                            picked = Some((email.clone(), found.name.clone()));
+                        }
+                    }
+                    // A user name alone isn't an address: the owner types it.
+                    None => note(ui, &label, t.text_dim),
+                }
+            }
+        }
+        if let Some((email, _)) = picked {
+            self.email = line(&email, LINE);
+            self.error.clear();
+        }
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    fn system_accounts_section(&mut self, _ui: &mut Ui, _t: &Tokens) {}
 
     fn choose_page(&mut self, ui: &mut Ui, pass: &Pass) -> Option<Action> {
         let t = pass.t;

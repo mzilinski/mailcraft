@@ -15,6 +15,9 @@ mod agent_leaves_compose_tests;
 mod agent_owners_message_tests;
 #[cfg(test)]
 mod answered_tests;
+pub mod apple_mail_accounts;
+#[cfg(test)]
+mod apple_mail_accounts_tests;
 pub mod auto_replies;
 #[cfg(test)]
 mod auto_replies_tests;
@@ -279,6 +282,7 @@ pub fn registry() -> Registry {
     v.extend(category::specs());
     v.extend(categories_remote::specs());
     v.extend(account::specs());
+    v.extend(apple_mail_accounts::specs());
     v.extend(auto_replies::specs());
     v.extend(offline::specs());
     v.extend(device_limits::specs());
