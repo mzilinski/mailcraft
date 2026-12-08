@@ -166,6 +166,10 @@ mod font_index;
 mod foreign_sign_in_tests;
 pub mod signature_files;
 
+/// Add Account › Use an account from Apple Mail (macOS): read by the host, never a command.
+pub mod apple_mail_accounts;
+#[cfg(test)]
+mod apple_mail_accounts_tests;
 #[cfg(test)]
 mod compose_signing_tests;
 /// The fonts of this computer that text is drawn in: what a message asks for and what the
@@ -423,6 +427,9 @@ pub struct Services {
     /// Linux: discover public GOA account metadata on the explicit import action, off the UI
     /// thread. Linked accounts resolve their credentials separately during Send/Receive.
     pub gnome_accounts: Option<gnome_accounts::Discover>,
+    /// macOS: read the mail accounts of the system (Apple Mail's) for Add Account, off the UI
+    /// thread and only when the owner asks: names and addresses, never a password or a server.
+    pub apple_mail_accounts: Option<apple_mail_accounts::Read>,
     /// Set by the Linux host after its passive session bus check finishes.
     pub gnome_service_available: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
     /// Desktop: the icon and application id of the main window, which every other window of the

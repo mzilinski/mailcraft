@@ -75,6 +75,11 @@ mod recent_attachments;
 
 #[cfg(target_os = "linux")]
 mod gnome_accounts;
+// Add Account › Use an account from Apple Mail: read on macOS; the reader is tested everywhere.
+#[cfg_attr(all(not(target_os = "macos"), not(test)), expect(dead_code, reason = "the system's accounts are read on macOS only"))]
+mod apple_mail_accounts;
+#[cfg(test)]
+mod apple_mail_accounts_tests;
 // OpenPGP keys kept in GnuPG, through gpg-agent (#30): signing and decrypting (parts 5 and 6) use it.
 mod encrypting;
 #[cfg(test)]
@@ -1240,6 +1245,8 @@ fn services(
     let attachment_preview = attachment_render::service(&ctx);
     #[cfg(target_os = "linux")]
     let goa_ctx = ctx.clone();
+    #[cfg(target_os = "macos")]
+    let apple_ctx = ctx.clone();
     let revoke_ctx = ctx.clone();
     let (sync_ctx, sign_in_ctx, graph_ctx, mx_ctx, test_ctx) = (ctx.clone(), ctx.clone(), ctx.clone(), ctx.clone(), ctx);
     let sync_cancel = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
@@ -1266,6 +1273,8 @@ fn services(
         gnome_service_available: Some(gnome_accounts::watch_availability(goa_ctx.clone())),
         #[cfg(target_os = "linux")]
         gnome_accounts: Some(Box::new(move || background(&goa_ctx, "gnome account discovery", gnome_accounts::discover))),
+        #[cfg(target_os = "macos")]
+        apple_mail_accounts: Some(Box::new(move || background(&apple_ctx, "apple mail accounts", apple_mail_accounts::read))),
         file_dialog: Some(file_dialog),
         spelling: Some(spelling::host()),
         #[cfg(windows)]

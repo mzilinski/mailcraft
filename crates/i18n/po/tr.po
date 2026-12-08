@@ -2027,6 +2027,11 @@ msgstr "Görünüm"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+msgid "Apple Mail has no mail accounts set up."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Application (client) ID"
 msgstr "Uygulama (istemci) kimliği"
@@ -10211,6 +10216,11 @@ msgstr "MailCraft dosyayı, yine parolasıyla korunmuş olarak sistemin kimlik b
 msgid "MailCraft keeps this account's rules on this computer: the rule runs while MailCraft is open."
 msgstr "MailCraft bu hesabın kurallarını bu bilgisayarda tutar: kural MailCraft açıkken çalışır."
 
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "MailCraft may not read the accounts of this Mac. To allow it, turn on Full Disk Access for MailCraft in System Settings › Privacy & Security, or type your address."
+msgstr ""
+
 #. what a command says
 #: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
 #, fuzzy
@@ -14866,6 +14876,11 @@ msgid "Reading shared mailboxes needs your permission: use Send/Receive"
 msgstr "Paylaşılan posta kutularını okumak için izniniz gerekir: Gönder/Al'ı kullanın"
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Reading the accounts of Apple Mail…"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgid "Reading the automatic replies stopped unexpectedly"
@@ -19434,6 +19449,11 @@ msgid "The account's server makes it when the meeting is sent; the link to join 
 msgstr "Toplantı gönderildiğinde hesabın sunucusu bunu oluşturur; katılım bağlantısı bununla birlikte geri gelir."
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "The accounts of Apple Mail couldn't be read. Type your address instead."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
 msgid "The address doesn't lead to calendars or contacts. Check it in Change…."
@@ -23088,7 +23108,7 @@ msgid "Try Signing In Again"
 msgstr "Yeniden Oturum Açmayı Dene"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
 #, fuzzy
 msgid "Try again"
 msgstr "Yeniden dene"
@@ -23494,6 +23514,11 @@ msgstr "YYYY-AA-GG kullan"
 #, fuzzy
 msgid "Use a Google app password, not your everyday Google account password."
 msgstr "Günlük Google hesap parolanızı değil, bir Google uygulama parolası kullanın."
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Use an account from Apple Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs
@@ -28883,6 +28908,16 @@ msgstr "{account} şimdilik IMAP üzerinde kalıyor. Daha sonra geçmek için ko
 #, fuzzy
 msgid "{account} · No access"
 msgstr "{account} · Erişim yok"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "{account}, mail switched off in System Settings"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "{account}: already added"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs

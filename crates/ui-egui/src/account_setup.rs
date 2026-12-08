@@ -464,6 +464,9 @@ pub struct AccountSetup {
     account_name: String,
     /// Advanced options are shown.
     advanced: bool,
+    /// The mail accounts of the system (Apple Mail's), once the owner asked for them; only where
+    /// the host can read them (macOS).
+    system_accounts: crate::apple_mail_accounts::Suggestions,
     /// Skip detection and ask for the kind of account.
     manual: bool,
     /// The kind was picked from the tiles, which is where Back returns to.
@@ -648,6 +651,7 @@ impl AccountSetup {
             name: String::new(),
             account_name: String::new(),
             advanced: false,
+            system_accounts: Default::default(),
             manual: false,
             picked: false,
             app_passwords: false,
@@ -2033,7 +2037,7 @@ impl AccountSetup {
         }
         let mut pass = Pass::new(ui, &app.session, &mut self.focus);
         let action = match self.page {
-            Page::Address => self.address_page(ui, &mut pass),
+            Page::Address => self.address_page(app, ui, &mut pass),
             Page::Detecting => waiting_page(ui, &pass, self.page, tl!("Finding your account settings…"), &shown(self.email.trim(), 120)),
             Page::Choose => self.choose_page(ui, &pass),
             Page::ApplicationId => self.application_id_page(ui, &mut pass),
@@ -2109,7 +2113,7 @@ impl AccountSetup {
         if no { Some(Action::Back) } else { (yes || pass.submit).then_some(Action::Go) }
     }
 
-    fn address_page(&mut self, ui: &mut Ui, pass: &mut Pass) -> Option<Action> {
+    fn address_page(&mut self, app: &MailApp, ui: &mut Ui, pass: &mut Pass) -> Option<Action> {
         let t = pass.t;
         page(ui, &t, |ui| {
             heading(ui, tl!("Add an account"), &t);
@@ -2118,6 +2122,7 @@ impl AccountSetup {
                 self.error.clear();
             }
             error(ui, &self.error);
+            self.system_accounts_section(app, ui, &t);
             ui.add_space(2.0);
             disclosure(ui, tl!("Advanced options"), &mut self.advanced, &t);
             if self.advanced {
@@ -2131,6 +2136,73 @@ impl AccountSetup {
         let mut go = false;
         strip(ui, self.page, |ui| go = button(ui, tl!("Connect"), true, ready).clicked());
         (ready && (go || pass.submit)).then_some(Action::Go)
+    }
+
+    /// Where the host can read the system's mail accounts (Apple Mail's, on macOS), they are
+    /// offered here: one click fills in its address. Read only when asked, off the UI thread, and
+    /// only names; nothing is added by it, and an account MailCraft has already isn't offered.
+    fn system_accounts_section(&mut self, app: &MailApp, ui: &mut Ui, t: &Tokens) {
+        use crate::apple_mail_accounts::ReadError;
+        let Some(read) = &app.services.apple_mail_accounts else { return };
+        self.system_accounts.poll();
+        ui.add_space(2.0);
+        if self.system_accounts.reading() {
+            note(ui, tl!("Reading the accounts of Apple Mail…"), t.text_dim);
+            crate::software::repaint_after(ui.ctx(), Duration::from_millis(100));
+            return;
+        }
+        let mut picked = None;
+        match &self.system_accounts.read {
+            None => {
+                if ui.link(tl!("Use an account from Apple Mail")).clicked() {
+                    self.system_accounts.ask(read);
+                }
+            }
+            Some(Err(e)) => {
+                error(
+                    ui,
+                    match e {
+                        ReadError::NoAccess => tl!(
+                            "MailCraft may not read the accounts of this Mac. To allow it, turn on Full Disk Access for MailCraft in System Settings › Privacy & Security, or type your address."
+                        ),
+                        ReadError::Failed => tl!("The accounts of Apple Mail couldn't be read. Type your address instead."),
+                    },
+                );
+                if ui.link(tl!("Try again")).clicked() {
+                    self.system_accounts.ask(read);
+                }
+            }
+            Some(Ok(list)) if list.is_empty() => note(ui, tl!("Apple Mail has no mail accounts set up."), t.text_dim),
+            Some(Ok(list)) => {
+                for found in list {
+                    let shown_as = found.email.as_deref().unwrap_or(&found.username);
+                    let mut label = if found.name.is_empty() || found.name.eq_ignore_ascii_case(shown_as) {
+                        shown(shown_as, 120)
+                    } else {
+                        shown(&format!("{} ({shown_as})", found.name), 120)
+                    };
+                    if !found.mail_on {
+                        label = fmt(tl!("{account}, mail switched off in System Settings"), &[("account", &label)]);
+                    }
+                    let added =
+                        found.email.as_deref().is_some_and(|e| app.session.mailbox.accounts.iter().any(|a| a.email.trim().eq_ignore_ascii_case(e)));
+                    match &found.email {
+                        Some(_) if added => note(ui, &fmt(tl!("{account}: already added"), &[("account", &label)]), t.text_dim),
+                        Some(email) => {
+                            if ui.link(label).clicked() {
+                                picked = Some(email.clone());
+                            }
+                        }
+                        // A user name alone isn't an address: the owner types it.
+                        None => note(ui, &label, t.text_dim),
+                    }
+                }
+            }
+        }
+        if let Some(email) = picked {
+            self.email = line(&email, LINE);
+            self.error.clear();
+        }
     }
 
     fn choose_page(&mut self, ui: &mut Ui, pass: &Pass) -> Option<Action> {
@@ -3054,6 +3126,8 @@ mod tests {
 
     /// The account's name in the folder pane (#1017).
     mod account_name;
+    /// Add Account › Use an account from Apple Mail (macOS hosts).
+    mod apple_mail;
     /// An Exchange server found from the domain's Autodiscover records.
     mod autodiscover;
     /// Digital Signatures… waits for every unsaved change (#30).

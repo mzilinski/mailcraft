@@ -2027,6 +2027,11 @@ msgstr "Vzhled"
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs
+msgid "Apple Mail has no mail accounts set up."
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
 #, fuzzy
 msgid "Application (client) ID"
 msgstr "ID aplikace (klienta)"
@@ -10228,6 +10233,11 @@ msgstr "MailCraft uchovává soubor, stále chráněný heslem, v úložišti p�
 msgid "MailCraft keeps this account's rules on this computer: the rule runs while MailCraft is open."
 msgstr "MailCraft uchovává pravidla tohoto účtu v tomto počítači: pravidlo běží, když je MailCraft otevřený."
 
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "MailCraft may not read the accounts of this Mac. To allow it, turn on Full Disk Access for MailCraft in System Settings › Privacy & Security, or type your address."
+msgstr ""
+
 #. what a command says
 #: crates/model/src/mailbox.rs crates/model/src/mailbox_bulk.rs
 #, fuzzy
@@ -14888,6 +14898,11 @@ msgid "Reading shared mailboxes needs your permission: use Send/Receive"
 msgstr "Čtení sdílených poštovních schránek vyžaduje vaše oprávnění: použijte Odeslat/přijmout"
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Reading the accounts of Apple Mail…"
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/auto_replies.rs
 #, fuzzy
 msgid "Reading the automatic replies stopped unexpectedly"
@@ -19461,6 +19476,11 @@ msgid "The account's server makes it when the meeting is sent; the link to join 
 msgstr "Server účtu ji vytvoří při odeslání schůzky; odkaz pro připojení se vrátí s ní."
 
 #. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "The accounts of Apple Mail couldn't be read. Type your address instead."
+msgstr ""
+
+#. interface
 #: crates/ui-egui/src/dav_settings.rs
 #, fuzzy
 msgid "The address doesn't lead to calendars or contacts. Check it in Change…."
@@ -23135,7 +23155,7 @@ msgid "Try Signing In Again"
 msgstr "Zkusit se znovu přihlásit"
 
 #. interface
-#: crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
+#: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs crates/ui-egui/src/backstage.rs crates/ui-egui/src/nav.rs crates/ui-egui/src/reading/remote.rs crates/ui-egui/src/reading/unsubscribe.rs crates/ui-egui/src/report_problem.rs
 #, fuzzy
 msgid "Try again"
 msgstr "Zkusit znovu"
@@ -23545,6 +23565,11 @@ msgstr "Použijte RRRR-MM-DD"
 #, fuzzy
 msgid "Use a Google app password, not your everyday Google account password."
 msgstr "Použijte heslo aplikace Google, ne každodenní heslo k účtu Google."
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "Use an account from Apple Mail"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/account_setup.rs crates/ui-egui/src/account_setup/help.rs
@@ -28942,6 +28967,16 @@ msgstr "{account} zatím zůstává na IMAPu. Chcete-li přepnout později, vyhl
 #, fuzzy
 msgid "{account} · No access"
 msgstr "{account} · Bez přístupu"
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "{account}, mail switched off in System Settings"
+msgstr ""
+
+#. interface
+#: crates/ui-egui/src/account_setup.rs
+msgid "{account}: already added"
+msgstr ""
 
 #. interface
 #: crates/ui-egui/src/import_pst.rs
